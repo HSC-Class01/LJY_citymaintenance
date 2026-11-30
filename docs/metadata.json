@@ -1,0 +1,67 @@
+{
+  "dataset_id": "15160169",
+  "provider": "국토교통부",
+  "title": "국토교통부_전국 도시정비사업 통합 데이터",
+  "source_page": "https://www.data.go.kr/data/15160169/fileData.do",
+  "release": {
+    "detail_id": "uddi:4d7f16a9-b0fd-4d07-b266-d0ad82aeaf34",
+    "file_label_date": "20260518",
+    "expected_rows": 1566
+  },
+  "download_url": "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003667489&fileDetailSn=1",
+  "resolved_download_url": "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003667489&fileDetailSn=1",
+  "content_disposition": "attachment; filename=\"전국 도시정비사업 통합 데이터.csv\"",
+  "license": "이용허락범위 제한 없음",
+  "source_update_frequency": "연간",
+  "collection_method": "official_csv_download",
+  "raw_path": "data/raw/citymaintenance_0fa3fbd498fbb455.csv",
+  "raw_sha256": "0fa3fbd498fbb45502e0d47190a6b9800ca56055639b0c76e10ca9f224815eb6",
+  "raw_bytes": 123933,
+  "raw_encoding": "cp949",
+  "original_columns": [
+    "시도",
+    "시군구",
+    "구역명칭",
+    "현 사업추진단계",
+    "사업유형",
+    "사업시행자",
+    "공급 예정 세대수"
+  ],
+  "row_count": 1566,
+  "expected_row_count_matches": true,
+  "duplicate_rows_preserved": 1,
+  "missing_by_column": {
+    "시도": 0,
+    "시군구": 0,
+    "구역명칭": 0,
+    "현 사업추진단계": 0,
+    "사업유형": 0,
+    "사업시행자": 6,
+    "공급 예정 세대수": 0
+  },
+  "household_value_status": {
+    "0으로 기재": 364,
+    "수치 기재": 1134,
+    "해당없음": 68
+  },
+  "by_region": {
+    "강원특별자치도": 18,
+    "경기도": 241,
+    "경상남도": 36,
+    "경상북도": 23,
+    "광주광역시": 32,
+    "대구광역시": 111,
+    "대전광역시": 72,
+    "부산광역시": 227,
+    "서울특별시": 644,
+    "세종특별자치시": 1,
+    "울산광역시": 14,
+    "인천광역시": 68,
+    "전라남도": 7,
+    "전북특별자치도": 23,
+    "제주특별자치도": 11,
+    "충청남도": 24,
+    "충청북도": 14
+  },
+  "collected_at_kst": "2026-11-30T11:54:19+09:00"
+}

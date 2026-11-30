@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="국토교통부 전국 도시정비사업 1,566건의 지역별 현황, 사업유형, 진행단계, 공급 예정 세대수와 기초 통계를 살펴보는 대시보드">
+  <meta name="theme-color" content="#112f42">
+  <title>전국 도시정비사업 | HSC Class01</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23087f8c'/%3E%3Cpath d='M9 30V15h7v15m4 0V9h10v21' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#overview">본문으로 이동</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="./" aria-label="도시정비사업 대시보드 홈"><span class="brand-mark" aria-hidden="true">▥</span><span>HSC <b>DATA LAB</b></span></a>
+      <nav aria-label="주요 메뉴"><a href="#overview">개요</a><a href="#charts">시각화</a><a href="#statistics">통계</a><a href="#projects">사업 목록</a><a class="repo-link" href="https://github.com/HSC-Class01/LJY_citymaintenance" target="_blank" rel="noopener">GitHub 저장소</a></nav>
+    </div>
+  </header>
+  <main class="shell" id="overview">
+    <section class="intro">
+      <div><p class="eyebrow">PUBLIC DATA · URBAN RENEWAL</p><h1>전국 도시정비사업,<br class="mobile-break"> 데이터로 살펴보기</h1><p class="lede">재개발·재건축·주거환경개선사업의 지역별 분포와<br class="desktop-break"> 공급 예정 세대수를 한눈에 비교합니다.</p></div>
+      <div class="source-stamp"><span class="source-badge">국토교통부 공개 데이터</span><p>자료명 날짜 <strong id="source-date">—</strong></p><p>수집일 <span id="collected-date">—</span> · 연간 갱신</p><a href="https://www.data.go.kr/data/15160169/fileData.do" target="_blank" rel="noopener">공공데이터포털 원문 보기</a></div>
+    </section>
+    <section class="filters panel" aria-label="데이터 필터">
+      <div class="filter-heading"><h2>관심 있는 사업 찾아보기</h2><button type="button" id="reset" class="text-button">조건 초기화</button></div>
+      <div class="filter-grid">
+        <label>시도<select id="region"><option value="">전국</option></select></label>
+        <label>사업유형<select id="type"><option value="">전체 사업유형</option></select></label>
+        <label>현재 추진단계<select id="stage"><option value="">전체 단계</option></select></label>
+        <label>구역·지역·시행자 검색<input id="query" type="search" placeholder="예: 강남구, 주공, 조합" autocomplete="off"></label>
+      </div>
+      <div class="filter-foot"><label class="checkbox"><input type="checkbox" id="unique"> 완전히 같은 중복 행 제외</label><p id="filter-summary" role="status" aria-live="polite">데이터를 불러오는 중입니다.</p></div>
+    </section>
+    <section id="kpis" class="kpi-grid" aria-label="핵심 통계"></section>
+    <section class="insight" aria-label="데이터 요약"><span class="insight-label">데이터 읽기</span><p id="insight-text"></p></section>
+    <section id="charts" class="section-block">
+      <div class="section-heading"><div><p class="eyebrow">VISUAL EXPLORER</p><h2>분포와 구성을 비교해 보세요</h2></div><p>모든 그래프에 위의 검색 조건이 적용됩니다.</p></div>
+      <div class="chart-grid">
+        <article class="panel chart-panel"><div class="card-heading"><div><h3>시도별 사업 분포</h3><p>원본 행 수 기준 · 많은 지역 순</p></div><button class="export-svg" data-target="region-chart" data-name="시도별_사업분포" type="button">SVG 저장</button></div><div id="region-chart" class="chart-region"></div></article>
+        <article class="panel chart-panel"><div class="card-heading"><div><h3>사업유형 구성</h3><p>선택한 사업에서 각 유형이 차지하는 비중</p></div><button class="export-svg" data-target="type-chart" data-name="사업유형_구성" type="button">SVG 저장</button></div><div id="type-chart" class="chart-donut"></div><div id="type-legend" class="legend"></div></article>
+        <article class="panel chart-panel"><div class="card-heading"><div><h3>현재 추진단계 분포</h3><p>원본 분류 코드 순 · 단계별 현재 사업 수</p></div><button class="export-svg" data-target="stage-chart" data-name="추진단계_분포" type="button">SVG 저장</button></div><div id="stage-chart" class="chart-medium"></div><p class="chart-note">단계별 현재 분포입니다. 사업 진행 속도나 단계 간 전환율을 뜻하지 않습니다. ‘사업시행자지정’은 원본의 별도 분류입니다.</p></article>
+        <article class="panel chart-panel"><div class="card-heading"><div><h3>공급 예정 세대수 분포</h3><p>양수값이 기재된 사업만 · 구간별 사업 수</p></div><button class="export-svg" data-target="household-chart" data-name="공급예정세대수_분포" type="button">SVG 저장</button></div><div id="household-chart" class="chart-medium"></div><p class="chart-note">0·해당없음·미기재는 이 분포에서 제외합니다. 예정 세대수이며 확정 공급량을 의미하지 않습니다.</p></article>
+      </div>
+      <article class="panel heat-panel"><div class="card-heading"><div><h3>지역 × 사업유형</h3><p>색이 진할수록 사업 수가 많습니다. 숫자는 해당 조합의 원본 행 수입니다.</p></div><span class="heat-key">적음 <i></i> 많음</span></div><div class="table-scroll"><table id="heatmap" class="heatmap"></table></div></article>
+    </section>
+    <section id="statistics" class="section-block">
+      <div class="section-heading"><div><p class="eyebrow">DESCRIPTIVE STATISTICS</p><h2>기본 통계와 데이터 품질</h2></div><a class="button secondary" href="statistics.json" download>전국 통계 JSON</a></div>
+      <article class="panel statistics-panel"><div class="card-heading"><div><h3>공급 예정 세대수의 기초 통계</h3><p>선택한 조건 기준 · 단위: 세대 (관측 수: 행)</p></div></div><div class="table-scroll"><table id="statistics-table" class="data-table"></table></div><p class="method-note">숫자로 읽히는 값 중 0을 포함한 통계와 양수만 사용한 통계를 함께 제공합니다. 사분위수는 선형 보간 방식이며, 표준편차는 편차제곱합을 관측 수 n으로 나눠 계산합니다. 해당없음·미기재는 숫자 통계에 포함하지 않습니다.</p></article>
+      <div id="quality" class="quality-grid"></div>
+    </section>
+    <section id="projects" class="section-block">
+      <div class="section-heading"><div><p class="eyebrow">PROJECT DIRECTORY</p><h2>사업별 원본 내용 확인하기</h2></div><button id="download-csv" class="button" type="button">선택한 데이터 CSV</button></div>
+      <article class="panel directory-panel"><div class="directory-toolbar"><p id="table-count"></p><label>정렬<select id="sort"><option value="original">원본 순서</option><option value="households-desc">기재 세대수 많은 순</option><option value="name">구역명 가나다순</option></select></label></div><div class="table-scroll"><table class="data-table project-table"><thead><tr><th scope="col">시도</th><th scope="col">시군구</th><th scope="col">구역명칭</th><th scope="col">현재 추진단계</th><th scope="col">사업유형</th><th scope="col">사업시행자</th><th scope="col" class="numeric">공급 예정 세대수</th></tr></thead><tbody id="project-body"></tbody></table></div><div class="pagination"><button id="previous" class="button secondary" type="button">이전</button><span id="page-label" aria-live="polite"></span><button id="next" class="button secondary" type="button">다음</button></div></article>
+    </section>
+    <section class="methodology panel"><h2>데이터를 해석할 때</h2><div class="method-grid"><p><strong>공식 CSV 전체를 수집했습니다.</strong><br>국토교통부 「전국 도시정비사업 통합 데이터」의 7개 항목을 사용합니다. 자료명 날짜와 실제 수집일을 구분해 표시합니다.</p><p><strong>원본의 의미를 보존합니다.</strong><br>0이 적힌 행을 공급 계획이 없는 사업으로 단정하지 않습니다. 미기재 시행자와 중복 행은 별도로 표시하며, 중복 제외 여부를 직접 선택할 수 있습니다.</p><p><strong>현재 상태를 담은 단면 자료입니다.</strong><br>상세 주소·좌표·인가일 이력이 없어 위치나 사업 소요 기간을 추정하지 않습니다. 통계는 공개된 원본 범위에 한합니다.</p></div><div class="source-links"><a href="citymaintenance.csv" download>전체 분석용 CSV</a><a href="metadata.json" download>출처·수집 메타데이터</a><a href="https://github.com/HSC-Class01/LJY_citymaintenance/tree/main/data/raw" target="_blank" rel="noopener">다운로드 원본</a><a href="figures/regions.svg" target="_blank" rel="noopener">전국 시도별 그래프</a></div></section>
+  </main>
+  <footer class="shell"><p>HSC Class01 · LJY_citymaintenance</p><p>출처: 국토교통부 · 공공데이터포털 (15160169)</p></footer>
+  <noscript><div class="shell panel">그래프와 필터를 사용하려면 JavaScript를 허용해 주세요. <a href="statistics.json">전국 기본 통계 JSON</a>과 <a href="figures/regions.svg">시도별 그래프</a>, <a href="citymaintenance.csv">전체 CSV</a>는 바로 열 수 있습니다.</div></noscript>
+  <script id="dataset" type="application/json">{{DATASET_JSON}}</script>
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>

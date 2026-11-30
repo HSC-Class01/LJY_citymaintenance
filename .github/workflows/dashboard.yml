@@ -1,0 +1,58 @@
+name: Build and deploy city dashboard
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - dashboard/**
+      - scripts/build_dashboard.py
+      - tests/dashboard.test.mjs
+      - data/processed/citymaintenance.csv
+      - data/metadata.json
+      - .github/workflows/dashboard.yml
+  workflow_run:
+    workflows: [Collect city maintenance data]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: citymaintenance-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Build dashboard and statistics
+        run: python scripts/build_dashboard.py
+      - name: Verify statistics and filters
+        run: node --test tests/dashboard.test.mjs
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy dashboard
+        id: deployment
+        uses: actions/deploy-pages@v4

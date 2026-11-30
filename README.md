@@ -1,5 +1,38 @@
 # 전국 도시정비사업 데이터 수집
 
+## 대시보드
+
+| 프로젝트 | 링크 |
+| --- | --- |
+| Repository | [HSC-Class01/LJY_citymaintenance](https://github.com/HSC-Class01/LJY_citymaintenance) |
+| Dashboard | [전국 도시정비사업 시각화·기초 통계](https://hsc-class01.github.io/LJY_citymaintenance/) |
+| 배포 상태 | [Build and deploy city dashboard](https://github.com/HSC-Class01/LJY_citymaintenance/actions/workflows/dashboard.yml) |
+
+시도·사업유형·현재 추진단계·공급 예정 세대수 분포 그래프와 지역×사업유형 표를 제공합니다.
+지역·유형·단계·검색 조건과 중복 제외 조건을 바꾸면 그래프와 통계가 함께 갱신됩니다.
+필터링한 데이터는 CSV로, 개별 그래프는 SVG로 내려받을 수 있습니다.
+
+| 전국 원본 기준 기본 통계 | 값 |
+| --- | ---: |
+| 전체 행 수 (완전 중복 1행 포함) | 1,566건 |
+| 시도 수 | 17개 |
+| 양수 세대수 기재 행 | 1,134건 |
+| 기재된 공급 예정 세대수 합계 | 1,433,482세대 |
+| 양수 세대수 평균 | 1,264.1세대 |
+| 양수 세대수 중앙값 | 930.5세대 |
+
+0 기재 364행·해당없음 68행을 별도로 표시합니다. 합계·평균·중앙값 카드에는 양수만 사용하며,
+통계표에서는 0을 포함한 숫자값 1,498행의 통계도 함께 제공합니다. 예정 물량을 확정 공급량으로 해석하지 않습니다.
+
+![시도별 도시정비사업 분포](docs/figures/regions.svg)
+
+[사업유형별 그래프](docs/figures/types.svg) · [단계별 그래프](docs/figures/stages.svg) · [전국 기본 통계 JSON](docs/statistics.json)
+
+대시보드는 데이터·화면 코드 변경과 수집 워크플로 성공 후 다시 빌드·배포됩니다.
+로컬에서는 `python scripts/build_dashboard.py`로 `docs/`를 생성하고,
+`node --test tests/dashboard.test.mjs`로 통계·필터 계산을 검증할 수 있습니다.
+
+
 [![수집 실행](https://github.com/HSC-Class01/LJY_citymaintenance/actions/workflows/collect.yml/badge.svg)](https://github.com/HSC-Class01/LJY_citymaintenance/actions/workflows/collect.yml)
 
 국토교통부가 공공데이터포털에 공개한 **전국 도시정비사업 통합 데이터**를 수집하는 프로젝트입니다.

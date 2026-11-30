@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 922" role="img" aria-label="시도별 도시정비사업 분포" style="font-family:Noto Sans KR,Malgun Gothic,sans-serif"><title>시도별 도시정비사업 분포</title><rect width="100%" height="100%" fill="white"/>
+<text x="30" y="42" font-size="27" font-weight="700" fill="#163343">시도별 도시정비사업 분포</text>
+<text x="30" y="73" font-size="17" fill="#607483">국토교통부 · 자료명 날짜 20260518 · 전체 1,566행 (완전 중복 1행 포함)</text>
+<text x="202" y="124" text-anchor="end" font-size="19" fill="#456171">서울특별시</text>
+<rect x="220" y="102" width="790" height="30" rx="4" fill="#eff4f6"/>
+<rect x="220" y="102" width="790.0" height="30" rx="4" fill="#087f8c"><title>서울특별시: 644건</title></rect>
+<text x="1085" y="124" text-anchor="end" font-size="19" fill="#23495d">644</text>
+<text x="202" y="170" text-anchor="end" font-size="19" fill="#456171">경기도</text>
+<rect x="220" y="148" width="790" height="30" rx="4" fill="#eff4f6"/>
+<rect x="220" y="148" width="295.6366459627329" height="30" rx="4" fill="#087f8c"><title>경기도: 241건</title></rect>
+<text x="1085" y="170" text-anchor="end" font-size="19" fill="#23495d">241</text>
+<text x="202" y="216" text-anchor="end" font-size="19" fill="#456171">부산광역시</text>
+<rect x="220" y="194" width="790" height="30" rx="4" fill="#eff4f6"/>
+<rect x="220" y="194" width="278.4627329192547" height="30" rx="4" fill="#087f8c"><title>부산광역시: 227건</title></rect>
+<text x="1085" y="216" text-anchor="end" font-size="19" fill="#23495d">227</text>
+<text x="202" y="262" text-anchor="end" font-size="19" fill="#456171">대구광역시</text>
+<rect x="220" y="240" width="790" height="30" rx="4" fill="#eff4f6"/>
+<rect x="220" y="240" width="136.16459627329192" height="30" rx="4" fill="#087f8c"><title>대구광역시: 111건</title></rect>
+<text x="1085" y="262" text-anchor="end" font-size="19" fill="#23495d">111</text>
+<text x="202" y="308" text-anchor="end" font-size="19" fill="#456171">대전광역시</text>
+<rect x="220" y="286" width="790" height="30" rx="4" fill="#eff4f6"/>
+<rect x="220" y="286" width="88.32298136645963" height="30" rx="4" fill="#087f8c"><title>대전광역시: 72건</title></rect>
+<text x="1085" y="308" text-anchor="end" font-size="19" fill="#23495d">72</text>
+<text x="202" y="354" text-anchor="end" font-size="19" fill="#456171">인천광역시</text>
+<rect x="220" y="332" width="790" height="30" rx="4" fill="#eff4f6"/>
+<rect x="220" y="332" width="83.41614906832298" height="30" rx="4" fill="#087f8c"><title>인천광역시: 68건</title></rect>
+<text x="1085" y="354" text-anchor="end" font-size="19" fill="#23495d">68</text>
+<text x="202" y="400" text-anchor="end" font-size="19" fill="#456171">경상남도</text>
+<rect x="220" y="378" width="790" height="30" rx="4" fill="#eff4f6"/>
+<rect x="220" y="378" width="44.161490683229815" height="30" rx="4" fill="#087f8c"><title>경상남도: 36건</title></rect>
+<text x="1085" y="400" text-anchor="end" font-size="19" fill="#23495d">36</text>
+<text x="202" y="446" text-anchor="end" font-size="19" fill="#456171">광주광역시</text>
+<rect x="220" y="424" width="790" height="30" rx="4" fill="#eff4f6"/>
+<rect x="220" y="424" width="39.254658385093165" height="30" rx="4" fill="#087f8c"><title>광주광역시: 32건</title></rect>
+<text x="1085" y="446" text-anchor="end" font-size="19" fill="#23495d">32</text>
+<text x="202" y="492" text-anchor="end" font-size="19" fill="#456171">충청남도</text>
+<rect x="220" y="470" width="790" height="30" rx="4" fill="#eff4f6"/>
+<rect x="220" y="470" width="29.440993788819874" height="30" rx="4" fill="#087f8c"><title>충청남도: 24건</title></rect>
+<text x="1085" y="492" text-anchor="end" font-size="19" fill="#23495d">24</text>
+<text x="202" y="538" text-anchor="end" font-size="19" fill="#456171">경상북도</text>
+<rect x="220" y="516" width="790" height="30" rx="4" fill="#eff4f6"/>
+<rect x="220" y="516" width="28.214285714285715" height="30" rx="4" fill="#087f8c"><title>경상북도: 23건</title></rect>
+<text x="1085" y="538" text-anchor="end" font-size="19" fill="#23495d">23</text>
+<text x="202" y="584" text-anchor="end" font-size="19" fill="#456171">전북특별자치도</text>
+<rect x="220" y="562" width="790" height="30" rx="4" fill="#eff4f6"/>
+<rect x="220" y="562" width="28.214285714285715" height="30" rx="4" fill="#087f8c"><title>전북특별자치도: 23건</title></rect>
+<text x="1085" y="584" text-anchor="end" font-size="19" fill="#23495d">23</text>
+<text x="202" y="630" text-anchor="end" font-size="19" fill="#456171">강원특별자치도</text>
+<rect x="220" y="608" width="790" height="30" rx="4" fill="#eff4f6"/>
+<rect x="220" y="608" width="22.080745341614907" height="30" rx="4" fill="#087f8c"><title>강원특별자치도: 18건</title></rect>
+<text x="1085" y="630" text-anchor="end" font-size="19" fill="#23495d">18</text>
+<text x="202" y="676" text-anchor="end" font-size="19" fill="#456171">울산광역시</text>
+<rect x="220" y="654" width="790" height="30" rx="4" fill="#eff4f6"/>
+<rect x="220" y="654" width="17.17391304347826" height="30" rx="4" fill="#087f8c"><title>울산광역시: 14건</title></rect>
+<text x="1085" y="676" text-anchor="end" font-size="19" fill="#23495d">14</text>
+<text x="202" y="722" text-anchor="end" font-size="19" fill="#456171">충청북도</text>
+<rect x="220" y="700" width="790" height="30" rx="4" fill="#eff4f6"/>
+<rect x="220" y="700" width="17.17391304347826" height="30" rx="4" fill="#087f8c"><title>충청북도: 14건</title></rect>
+<text x="1085" y="722" text-anchor="end" font-size="19" fill="#23495d">14</text>
+<text x="202" y="768" text-anchor="end" font-size="19" fill="#456171">제주특별자치도</text>
+<rect x="220" y="746" width="790" height="30" rx="4" fill="#eff4f6"/>
+<rect x="220" y="746" width="13.493788819875776" height="30" rx="4" fill="#087f8c"><title>제주특별자치도: 11건</title></rect>
+<text x="1085" y="768" text-anchor="end" font-size="19" fill="#23495d">11</text>
+<text x="202" y="814" text-anchor="end" font-size="19" fill="#456171">전라남도</text>
+<rect x="220" y="792" width="790" height="30" rx="4" fill="#eff4f6"/>
+<rect x="220" y="792" width="8.58695652173913" height="30" rx="4" fill="#087f8c"><title>전라남도: 7건</title></rect>
+<text x="1085" y="814" text-anchor="end" font-size="19" fill="#23495d">7</text>
+<text x="202" y="860" text-anchor="end" font-size="19" fill="#456171">세종특별자치시</text>
+<rect x="220" y="838" width="790" height="30" rx="4" fill="#eff4f6"/>
+<rect x="220" y="838" width="1.2267080745341614" height="30" rx="4" fill="#087f8c"><title>세종특별자치시: 1건</title></rect>
+<text x="1085" y="860" text-anchor="end" font-size="19" fill="#23495d">1</text>
+</svg>

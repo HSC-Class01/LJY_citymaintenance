@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 370" role="img" aria-label="사업유형별 도시정비사업 분포" style="font-family:Noto Sans KR,Malgun Gothic,sans-serif"><title>사업유형별 도시정비사업 분포</title><rect width="100%" height="100%" fill="white"/>
+<text x="30" y="42" font-size="27" font-weight="700" fill="#163343">사업유형별 도시정비사업 분포</text>
+<text x="30" y="73" font-size="17" fill="#607483">국토교통부 · 자료명 날짜 20260518 · 전체 1,566행 (완전 중복 1행 포함)</text>
+<text x="202" y="124" text-anchor="end" font-size="19" fill="#456171">1)재개발(주택정비)</text>
+<rect x="220" y="102" width="790" height="30" rx="4" fill="#eff4f6"/>
+<rect x="220" y="102" width="790.0" height="30" rx="4" fill="#087f8c"><title>1)재개발(주택정비): 575건</title></rect>
+<text x="1085" y="124" text-anchor="end" font-size="19" fill="#23495d">575</text>
+<text x="202" y="170" text-anchor="end" font-size="19" fill="#456171">3)재건축(공동주택)</text>
+<rect x="220" y="148" width="790" height="30" rx="4" fill="#eff4f6"/>
+<rect x="220" y="148" width="549.5652173913044" height="30" rx="4" fill="#087f8c"><title>3)재건축(공동주택): 400건</title></rect>
+<text x="1085" y="170" text-anchor="end" font-size="19" fill="#23495d">400</text>
+<text x="202" y="216" text-anchor="end" font-size="19" fill="#456171">2)재개발(도시정비)</text>
+<rect x="220" y="194" width="790" height="30" rx="4" fill="#eff4f6"/>
+<rect x="220" y="194" width="427.2869565217391" height="30" rx="4" fill="#087f8c"><title>2)재개발(도시정비): 311건</title></rect>
+<text x="1085" y="216" text-anchor="end" font-size="19" fill="#23495d">311</text>
+<text x="202" y="262" text-anchor="end" font-size="19" fill="#456171">5)주거환경개선</text>
+<rect x="220" y="240" width="790" height="30" rx="4" fill="#eff4f6"/>
+<rect x="220" y="240" width="280.2782608695652" height="30" rx="4" fill="#087f8c"><title>5)주거환경개선: 204건</title></rect>
+<text x="1085" y="262" text-anchor="end" font-size="19" fill="#23495d">204</text>
+<text x="202" y="308" text-anchor="end" font-size="19" fill="#456171">4)재건축(단독주택)</text>
+<rect x="220" y="286" width="790" height="30" rx="4" fill="#eff4f6"/>
+<rect x="220" y="286" width="104.41739130434783" height="30" rx="4" fill="#087f8c"><title>4)재건축(단독주택): 76건</title></rect>
+<text x="1085" y="308" text-anchor="end" font-size="19" fill="#23495d">76</text>
+</svg>
