@@ -33,6 +33,9 @@ def main():
         for line in page.splitlines():
             if any(re.search(p,line,re.I) for p in patterns):lines.append(unescape(line.strip()))
         print('DETAILS','\n'.join(lines)[:24000])
+        for marker in ['/portal/stat/columns.do','/portal/stat/data.do']:
+            pos=page.find(marker)
+            if pos>=0: print('API_CONTEXT',page[max(0,pos-3000):pos+7000])
 
 
 if __name__=='__main__': main()
