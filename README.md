@@ -4,6 +4,7 @@
 
 | 프로젝트 | 링크 |
 | --- | --- |
+| 작성자 | [@jinawinwin](https://github.com/jinawinwin) |
 | Repository | [HSC-Class01/LJY_citymaintenance](https://github.com/HSC-Class01/LJY_citymaintenance) |
 | Dashboard | [전국 도시정비사업 시각화·기초 통계](https://hsc-class01.github.io/LJY_citymaintenance/) |
 | 배포 상태 | [Build and deploy city dashboard](https://github.com/HSC-Class01/LJY_citymaintenance/actions/workflows/dashboard.yml) |
@@ -29,6 +30,8 @@
 [사업유형별 그래프](docs/figures/types.svg) · [단계별 그래프](docs/figures/stages.svg) · [전국 기본 통계 JSON](docs/statistics.json)
 
 대시보드는 데이터·화면 코드 변경과 수집 워크플로 성공 후 다시 빌드·배포됩니다.
+배포 후에는 실제 공개 URL의 HTML, JavaScript, CSS, CSV 및 통계 JSON 응답을 자동 점검합니다.
+최초 배포에는 저장소 **Settings → Pages → Source → GitHub Actions** 설정이 필요합니다.
 로컬에서는 `python scripts/build_dashboard.py`로 `docs/`를 생성하고,
 `node --test tests/dashboard.test.mjs`로 통계·필터 계산을 검증할 수 있습니다.
 

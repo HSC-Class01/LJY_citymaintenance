@@ -7,6 +7,7 @@ on:
     paths:
       - dashboard/**
       - scripts/build_dashboard.py
+      - scripts/verify_deployment.py
       - tests/dashboard.test.mjs
       - data/processed/citymaintenance.csv
       - data/metadata.json
@@ -37,7 +38,9 @@ jobs:
       - name: Build dashboard and statistics
         run: python scripts/build_dashboard.py
       - name: Verify statistics and filters
-        run: node --test tests/dashboard.test.mjs
+        run: |
+          node --check dashboard/app.js
+          node --test tests/dashboard.test.mjs
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
@@ -53,6 +56,13 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Deploy dashboard
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify published dashboard and data
+        run: python scripts/verify_deployment.py "$DASHBOARD_URL"
+        env:
+          DASHBOARD_URL: ${{ steps.deployment.outputs.page_url }}
