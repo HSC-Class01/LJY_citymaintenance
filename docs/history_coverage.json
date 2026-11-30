@@ -1,0 +1,138 @@
+{
+  "coverage": [
+    {
+      "table_id": 6187,
+      "title": "연도별 주거환경개선사업 현황",
+      "type": "주거환경개선",
+      "scope": "annual",
+      "start": 2005,
+      "end": 2025,
+      "year_count": 21,
+      "region_count": 0,
+      "source_rows": 22,
+      "normalized_cells": 44,
+      "missing_cells": 0,
+      "source_url": "https://stat.molit.go.kr/portal/cate/statView.do?hRsId=17&hFormId=6187",
+      "default_count_metric": "구역지정",
+      "default_households_metric": "주택수"
+    },
+    {
+      "table_id": 6188,
+      "title": "시도별 주거환경개선사업 현황 누계",
+      "type": "주거환경개선",
+      "scope": "regional",
+      "start": 2018,
+      "end": 2025,
+      "year_count": 8,
+      "region_count": 17,
+      "source_rows": 144,
+      "normalized_cells": 1152,
+      "missing_cells": 0,
+      "source_url": "https://stat.molit.go.kr/portal/cate/statView.do?hRsId=17&hFormId=6188",
+      "default_count_metric": "구역지정 > 구역수",
+      "default_households_metric": "구역지정 > 주택수"
+    },
+    {
+      "table_id": 6189,
+      "title": "연도별 재개발사업 현황",
+      "type": "재개발",
+      "scope": "annual",
+      "start": 2005,
+      "end": 2025,
+      "year_count": 21,
+      "region_count": 0,
+      "source_rows": 22,
+      "normalized_cells": 154,
+      "missing_cells": 0,
+      "source_url": "https://stat.molit.go.kr/portal/cate/statView.do?hRsId=17&hFormId=6189",
+      "default_count_metric": "구역수",
+      "default_households_metric": "건립가구 > 계"
+    },
+    {
+      "table_id": 6190,
+      "title": "시도별 재개발사업 현황 누계",
+      "type": "재개발",
+      "scope": "regional",
+      "start": 2019,
+      "end": 2025,
+      "year_count": 7,
+      "region_count": 17,
+      "source_rows": 476,
+      "normalized_cells": 3332,
+      "missing_cells": 0,
+      "source_url": "https://stat.molit.go.kr/portal/cate/statView.do?hRsId=17&hFormId=6190",
+      "default_count_metric": "구역수",
+      "default_households_metric": "건립가구 > 계"
+    },
+    {
+      "table_id": 6191,
+      "title": "연도별 재건축사업 현황",
+      "type": "재건축",
+      "scope": "annual",
+      "start": 2004,
+      "end": 2025,
+      "year_count": 22,
+      "region_count": 0,
+      "source_rows": 22,
+      "normalized_cells": 528,
+      "missing_cells": 0,
+      "source_url": "https://stat.molit.go.kr/portal/cate/statView.do?hRsId=17&hFormId=6191",
+      "default_count_metric": "조합인가 > 조합",
+      "default_households_metric": "조합인가 > 공급주택 > 계"
+    },
+    {
+      "table_id": 6192,
+      "title": "시도별 재건축사업 현황 누계",
+      "type": "재건축",
+      "scope": "regional",
+      "start": 2018,
+      "end": 2025,
+      "year_count": 8,
+      "region_count": 17,
+      "source_rows": 144,
+      "normalized_cells": 3456,
+      "missing_cells": 0,
+      "source_url": "https://stat.molit.go.kr/portal/cate/statView.do?hRsId=17&hFormId=6192",
+      "default_count_metric": "조합인가 > 조합",
+      "default_households_metric": "조합인가 > 공급주택 > 계"
+    }
+  ],
+  "collected_at_kst": "2026-11-30T13:23:15+09:00",
+  "period_sources": [
+    {
+      "label": "재개발 첫 기간(1973~2004) 확인: 국토교통부 통계연보",
+      "url": "https://www.codil.or.kr/filebank/original/EC/OTKCEC240469/OTKCEC240469.pdf"
+    },
+    {
+      "label": "주거환경개선 첫 기간(1989~2004) 확인: 국토교통부 인용 표",
+      "url": "https://cerik.re.kr/uploads/report/2455/노후%20주택의%20개·보수%20및%20리모델링%20지원%20정책%20연구.pdf"
+    }
+  ],
+  "notes": [
+    "전국 연도별 표와 지역별 누계 표는 서로 다른 통계계열입니다.",
+    "재개발 지역통계는 진행구분 계 행을 기본 분석에 사용합니다. 완료·시행중·미시행과 합산하지 않습니다.",
+    "2004 코드의 재개발·주거환경개선 값은 과거기간 누계이므로 연간 추이·전년비 계산에서 제외합니다.",
+    "과거 지역명은 현재 표준 시도명으로 표시합니다. 행정구역 경계가 동일하다는 의미는 아닙니다.",
+    "현재 5개 세부유형 목록을 과거 3개 대분류 집계로 분해하거나 이어붙이지 않습니다."
+  ],
+  "url": "history_panel.json",
+  "csv_url": "history_panel.csv",
+  "record_count": 8666,
+  "baseline_cells": 9,
+  "columns": [
+    "year",
+    "region",
+    "type",
+    "scope",
+    "status",
+    "metric",
+    "metric_id",
+    "unit",
+    "value",
+    "raw_value",
+    "default_count",
+    "default_households",
+    "period_kind",
+    "period_label"
+  ]
+}
