@@ -1,0 +1,374 @@
+{
+  "provider": "국토교통부 국토교통 통계누리",
+  "statistic": "도시정비사업현황",
+  "statistic_id": 17,
+  "tables": [
+    {
+      "table_id": 6187,
+      "type": "주거환경개선",
+      "scope": "annual",
+      "title": "연도별 주거환경개선사업 현황",
+      "source_url": "https://stat.molit.go.kr/portal/cate/statView.do?hRsId=17&hFormId=6187",
+      "available_years": [
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "responses": {
+        "columns": {
+          "url": "https://stat.molit.go.kr/portal/stat/columns.do?formId=6187&styleNum=1",
+          "path": "data/history/raw/table_6187_columns.json",
+          "sha256": "c368071b3d21d2c5b1e5e807e84e2479d51b32888468b73d9d30b252f9ccce0c",
+          "bytes": 369,
+          "chunks": []
+        },
+        "data": {
+          "url": "https://stat.molit.go.kr/portal/stat/data.do",
+          "path": "data/history/raw/table_6187_data.json",
+          "sha256": "efbebe5f98fb035c1aaf742b36d2c9fa6383b6c5b958c6ef1e4e1eb7678125e9",
+          "bytes": 1683,
+          "chunks": [
+            {
+              "url": "https://stat.molit.go.kr/portal/stat/data.do?formId=6187&styleNum=1&apprYn=Y&startDate=2004&endDate=2007",
+              "path": "data/history/raw/chunks/table_6187_2004_2007.json",
+              "sha256": "70b42454b5f932ebbe3f6c2a7e3e77dedeeb14094b0e5757cbb18540048a4f70"
+            },
+            {
+              "url": "https://stat.molit.go.kr/portal/stat/data.do?formId=6187&styleNum=1&apprYn=Y&startDate=2008&endDate=2011",
+              "path": "data/history/raw/chunks/table_6187_2008_2011.json",
+              "sha256": "058d144bf3f9aaa5ba36ccf16af1555fb67f219b21731895c3be2b69ab92ab80"
+            },
+            {
+              "url": "https://stat.molit.go.kr/portal/stat/data.do?formId=6187&styleNum=1&apprYn=Y&startDate=2012&endDate=2015",
+              "path": "data/history/raw/chunks/table_6187_2012_2015.json",
+              "sha256": "5e3f51f1e327e5560541cac19cb4f30b957e48c01d80510824cf8a69ced68d2d"
+            },
+            {
+              "url": "https://stat.molit.go.kr/portal/stat/data.do?formId=6187&styleNum=1&apprYn=Y&startDate=2016&endDate=2019",
+              "path": "data/history/raw/chunks/table_6187_2016_2019.json",
+              "sha256": "a4bc48dd3ed0763f2eb5fb4237c5adc555fce9872ebe8b19330af8b97c05be7b"
+            },
+            {
+              "url": "https://stat.molit.go.kr/portal/stat/data.do?formId=6187&styleNum=1&apprYn=Y&startDate=2020&endDate=2023",
+              "path": "data/history/raw/chunks/table_6187_2020_2023.json",
+              "sha256": "18acf57f8c999bfe56439432046e8280d5bde4c909ceb03044b69ec56fb54621"
+            },
+            {
+              "url": "https://stat.molit.go.kr/portal/stat/data.do?formId=6187&styleNum=1&apprYn=Y&startDate=2024&endDate=2025",
+              "path": "data/history/raw/chunks/table_6187_2024_2025.json",
+              "sha256": "9e753ab9657a37d53678f5e641b864d96cf9284f4cc400a25e7fb633e920fecb"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "table_id": 6188,
+      "type": "주거환경개선",
+      "scope": "regional",
+      "title": "시도별 주거환경개선사업 현황 누계",
+      "source_url": "https://stat.molit.go.kr/portal/cate/statView.do?hRsId=17&hFormId=6188",
+      "available_years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "responses": {
+        "columns": {
+          "url": "https://stat.molit.go.kr/portal/stat/columns.do?formId=6188&styleNum=1",
+          "path": "data/history/raw/table_6188_columns.json",
+          "sha256": "8c85b90de36e870d3ebbc75975d8fa3a79e11787f3e516a615535a2a8fd5f9f7",
+          "bytes": 1612,
+          "chunks": []
+        },
+        "data": {
+          "url": "https://stat.molit.go.kr/portal/stat/data.do",
+          "path": "data/history/raw/table_6188_data.json",
+          "sha256": "cb93d72bbc3c522ab1504c0f3cdb053f8acca702057d285f74d8d32f96e3f7d2",
+          "bytes": 26389,
+          "chunks": [
+            {
+              "url": "https://stat.molit.go.kr/portal/stat/data.do?formId=6188&styleNum=1&apprYn=Y&startDate=2018&endDate=2021",
+              "path": "data/history/raw/chunks/table_6188_2018_2021.json",
+              "sha256": "5d171f99252a6c8917308f874286c526e79c1b69dc4ca311fb52c883edb058d4"
+            },
+            {
+              "url": "https://stat.molit.go.kr/portal/stat/data.do?formId=6188&styleNum=1&apprYn=Y&startDate=2022&endDate=2025",
+              "path": "data/history/raw/chunks/table_6188_2022_2025.json",
+              "sha256": "8d2e00c0a33bd53c8b22b57ab601fb1cb818ffb2476f5608099596e1a0edd3ba"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "table_id": 6189,
+      "type": "재개발",
+      "scope": "annual",
+      "title": "연도별 재개발사업 현황",
+      "source_url": "https://stat.molit.go.kr/portal/cate/statView.do?hRsId=17&hFormId=6189",
+      "available_years": [
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "responses": {
+        "columns": {
+          "url": "https://stat.molit.go.kr/portal/stat/columns.do?formId=6189&styleNum=1",
+          "path": "data/history/raw/table_6189_columns.json",
+          "sha256": "c766dd848b4c69f0d2a6a8743b34349076d9494aacb9fd6474ea8aa187bbbb34",
+          "bytes": 1397,
+          "chunks": []
+        },
+        "data": {
+          "url": "https://stat.molit.go.kr/portal/stat/data.do",
+          "path": "data/history/raw/table_6189_data.json",
+          "sha256": "867ee1e18eab96639f710eacee9970a11dc9aee8964f0dc44515c4757aaab864",
+          "bytes": 3761,
+          "chunks": [
+            {
+              "url": "https://stat.molit.go.kr/portal/stat/data.do?formId=6189&styleNum=1&apprYn=Y&startDate=2004&endDate=2007",
+              "path": "data/history/raw/chunks/table_6189_2004_2007.json",
+              "sha256": "3ff5a006b6ecc5ceb30e447cc724d92726869c8cc4f751d23ca05c7035aa7c89"
+            },
+            {
+              "url": "https://stat.molit.go.kr/portal/stat/data.do?formId=6189&styleNum=1&apprYn=Y&startDate=2008&endDate=2011",
+              "path": "data/history/raw/chunks/table_6189_2008_2011.json",
+              "sha256": "b40fad784cc097dfdc26dd8d9b4eda1ac8e6886f5ddc822b4d9deeb80b9c7a8d"
+            },
+            {
+              "url": "https://stat.molit.go.kr/portal/stat/data.do?formId=6189&styleNum=1&apprYn=Y&startDate=2012&endDate=2015",
+              "path": "data/history/raw/chunks/table_6189_2012_2015.json",
+              "sha256": "cfcaa1d39057e61654433a9b0dd27488c4cf39d02c44272845ed8f215b1bfbbf"
+            },
+            {
+              "url": "https://stat.molit.go.kr/portal/stat/data.do?formId=6189&styleNum=1&apprYn=Y&startDate=2016&endDate=2019",
+              "path": "data/history/raw/chunks/table_6189_2016_2019.json",
+              "sha256": "e28448a67728eeb10ea3afc9aff27cac9519ce5fa1709b9b95cb2e30406860cf"
+            },
+            {
+              "url": "https://stat.molit.go.kr/portal/stat/data.do?formId=6189&styleNum=1&apprYn=Y&startDate=2020&endDate=2023",
+              "path": "data/history/raw/chunks/table_6189_2020_2023.json",
+              "sha256": "7fcf5c351fb06dd64d9b7dcd4a8127734aaa195179da8caab06bdadcb229b301"
+            },
+            {
+              "url": "https://stat.molit.go.kr/portal/stat/data.do?formId=6189&styleNum=1&apprYn=Y&startDate=2024&endDate=2025",
+              "path": "data/history/raw/chunks/table_6189_2024_2025.json",
+              "sha256": "041ecae9a6a798aeb7924c40eda5d36440f700385aa233923a6a27ed45b5ded2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "table_id": 6190,
+      "type": "재개발",
+      "scope": "regional",
+      "title": "시도별 재개발사업 현황 누계",
+      "source_url": "https://stat.molit.go.kr/portal/cate/statView.do?hRsId=17&hFormId=6190",
+      "available_years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "responses": {
+        "columns": {
+          "url": "https://stat.molit.go.kr/portal/stat/columns.do?formId=6190&styleNum=1",
+          "path": "data/history/raw/table_6190_columns.json",
+          "sha256": "8aec9ccdb0945036120c9d58fe7b9a98dd1eb5d8437b3a82ce33ca63cb274b40",
+          "bytes": 1624,
+          "chunks": []
+        },
+        "data": {
+          "url": "https://stat.molit.go.kr/portal/stat/data.do",
+          "path": "data/history/raw/table_6190_data.json",
+          "sha256": "aee79427ff264863c1032c45566ec4907eaee6f73cc1c68a9fd7c9e5dbf5a31d",
+          "bytes": 91720,
+          "chunks": [
+            {
+              "url": "https://stat.molit.go.kr/portal/stat/data.do?formId=6190&styleNum=1&apprYn=Y&startDate=2019&endDate=2022",
+              "path": "data/history/raw/chunks/table_6190_2019_2022.json",
+              "sha256": "c5c608dad3e8e521e7adb6f54ca265754448ce6cff3d05f9364a9ab52e518008"
+            },
+            {
+              "url": "https://stat.molit.go.kr/portal/stat/data.do?formId=6190&styleNum=1&apprYn=Y&startDate=2023&endDate=2025",
+              "path": "data/history/raw/chunks/table_6190_2023_2025.json",
+              "sha256": "21400ab428613927b76fc5bb7fc9cd78f32bce63b87c0175dc71ec4f277bafcf"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "table_id": 6191,
+      "type": "재건축",
+      "scope": "annual",
+      "title": "연도별 재건축사업 현황",
+      "source_url": "https://stat.molit.go.kr/portal/cate/statView.do?hRsId=17&hFormId=6191",
+      "available_years": [
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "responses": {
+        "columns": {
+          "url": "https://stat.molit.go.kr/portal/stat/columns.do?formId=6191&styleNum=1",
+          "path": "data/history/raw/table_6191_columns.json",
+          "sha256": "5664b29158cbfea185da9058d71d9a72593b9e486360a302017fe64800a93352",
+          "bytes": 4701,
+          "chunks": []
+        },
+        "data": {
+          "url": "https://stat.molit.go.kr/portal/stat/data.do",
+          "path": "data/history/raw/table_6191_data.json",
+          "sha256": "700c7cd9260d8b5201f60b165cb88cc999832c8dfc9cab25097e7327aa2bdbc4",
+          "bytes": 10418,
+          "chunks": [
+            {
+              "url": "https://stat.molit.go.kr/portal/stat/data.do?formId=6191&styleNum=1&apprYn=Y&startDate=2004&endDate=2007",
+              "path": "data/history/raw/chunks/table_6191_2004_2007.json",
+              "sha256": "4ae7673d84f660a68f072a6c9625fe9cce1a4d0c12a87ba65d4b85c9f4006e10"
+            },
+            {
+              "url": "https://stat.molit.go.kr/portal/stat/data.do?formId=6191&styleNum=1&apprYn=Y&startDate=2008&endDate=2011",
+              "path": "data/history/raw/chunks/table_6191_2008_2011.json",
+              "sha256": "8e8db99eb27802bbe058d5edd10f5ea976ac4ac400c9da540c18c77208ea4f4f"
+            },
+            {
+              "url": "https://stat.molit.go.kr/portal/stat/data.do?formId=6191&styleNum=1&apprYn=Y&startDate=2012&endDate=2015",
+              "path": "data/history/raw/chunks/table_6191_2012_2015.json",
+              "sha256": "6ca56bdd6112cb97beeb612841ac46b963184c53c3638c652568d61c77b3bddd"
+            },
+            {
+              "url": "https://stat.molit.go.kr/portal/stat/data.do?formId=6191&styleNum=1&apprYn=Y&startDate=2016&endDate=2019",
+              "path": "data/history/raw/chunks/table_6191_2016_2019.json",
+              "sha256": "87561aec3708289506c8662a50547949562a16cf2037c45a58a5c880db9d54e0"
+            },
+            {
+              "url": "https://stat.molit.go.kr/portal/stat/data.do?formId=6191&styleNum=1&apprYn=Y&startDate=2020&endDate=2023",
+              "path": "data/history/raw/chunks/table_6191_2020_2023.json",
+              "sha256": "ac9aa50f91fdef84e99b4cde915f12ad1d7cd432c24bf29b5a5fccfb4d10b243"
+            },
+            {
+              "url": "https://stat.molit.go.kr/portal/stat/data.do?formId=6191&styleNum=1&apprYn=Y&startDate=2024&endDate=2025",
+              "path": "data/history/raw/chunks/table_6191_2024_2025.json",
+              "sha256": "55298235da3654fbaa884abb5218f5d25089767800981b3f600f860e85ad47fa"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "table_id": 6192,
+      "type": "재건축",
+      "scope": "regional",
+      "title": "시도별 재건축사업 현황 누계",
+      "source_url": "https://stat.molit.go.kr/portal/cate/statView.do?hRsId=17&hFormId=6192",
+      "available_years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "responses": {
+        "columns": {
+          "url": "https://stat.molit.go.kr/portal/stat/columns.do?formId=6192&styleNum=1",
+          "path": "data/history/raw/table_6192_columns.json",
+          "sha256": "dcaa957d3b00dec2eacbb2c9076b5590794a1358dc9688aeeb5ec549cdded3e3",
+          "bytes": 4812,
+          "chunks": []
+        },
+        "data": {
+          "url": "https://stat.molit.go.kr/portal/stat/data.do",
+          "path": "data/history/raw/table_6192_data.json",
+          "sha256": "e5d9ed7a1224b12b5d2746ddcfe96608a11c1801da2f055e0196fa47fe80d3e8",
+          "bytes": 68611,
+          "chunks": [
+            {
+              "url": "https://stat.molit.go.kr/portal/stat/data.do?formId=6192&styleNum=1&apprYn=Y&startDate=2018&endDate=2021",
+              "path": "data/history/raw/chunks/table_6192_2018_2021.json",
+              "sha256": "7a3c2cae285d79660951fec30c3801bbf0b27e34cc8f1a22d6510658c20f6d91"
+            },
+            {
+              "url": "https://stat.molit.go.kr/portal/stat/data.do?formId=6192&styleNum=1&apprYn=Y&startDate=2022&endDate=2025",
+              "path": "data/history/raw/chunks/table_6192_2022_2025.json",
+              "sha256": "121b3bd2bbc6c2021bbdaabd95070c855fbf55ab8718cb2a14496685a7d85602"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "note": "연도별 표와 시도별 누계 표를 구분합니다. 주택·도시정비 및 공동·단독주택의 5개 세부유형은 이 연간 집계표에서 직접 제공되지 않습니다.",
+  "collected_at_kst": "2026-11-30T13:23:15+09:00"
+}
