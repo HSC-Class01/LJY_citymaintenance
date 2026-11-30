@@ -50,7 +50,15 @@ def main():
         for kind,url in urls.items():
             raw=fetch(opener,url)
             obj=json.loads(raw.decode('utf-8-sig'))
-            if obj.get('result') is False:raise ValueError(f'Table {table_id}/{kind}: {obj.get("msg")}')
+            if obj.get('result') is False:
+                for start,end in [(str(years[-1]),str(years[-1])),(str(years[-1]-3),str(years[-1])),(str(years[-1])+'01',str(years[-1])+'12')]:
+                    candidate=BASE+'/portal/stat/data.do?'+urlencode({'formId':table_id,'styleNum':1,'apprYn':'Y','startDate':start,'endDate':end})
+                    answer=fetch(opener,candidate).decode('utf-8-sig')
+                    print('CANDIDATE',candidate,answer[:11000],flush=True)
+                util=fetch(opener,BASE+'/portal/resources/ibsheet/js/util/common_util.js').decode('utf-8-sig')
+                pos=util.find('goAjaxGet')
+                print('AJAX_HELPER',util[max(0,pos-100):pos+6500],flush=True)
+                raise ValueError(f'Table {table_id}/{kind}: {obj.get("msg")}')
             if not obj:raise ValueError(f'Empty official table response: {table_id}/{kind}')
             relative=f'data/history/raw/table_{table_id}_{kind}.json'
             staged[relative]=raw
