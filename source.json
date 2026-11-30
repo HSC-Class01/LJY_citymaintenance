@@ -1,0 +1,22 @@
+{
+  "dataset_id": "15160169",
+  "provider": "국토교통부",
+  "title": "국토교통부_전국 도시정비사업 통합 데이터",
+  "page_url": "https://www.data.go.kr/data/15160169/fileData.do",
+  "update_frequency": "연간",
+  "license": "이용허락범위 제한 없음",
+  "known_release": {
+    "detail_id": "uddi:4d7f16a9-b0fd-4d07-b266-d0ad82aeaf34",
+    "file_label_date": "20260518",
+    "expected_rows": 1566
+  },
+  "columns": [
+    "시도",
+    "시군구",
+    "구역명칭",
+    "현 사업추진단계",
+    "사업유형",
+    "사업시행자",
+    "공급 예정 세대수"
+  ]
+}
