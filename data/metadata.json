@@ -10,7 +10,7 @@
   },
   "download_url": "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003667489&fileDetailSn=1",
   "resolved_download_url": "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003667489&fileDetailSn=1",
-  "content_disposition": "attachment; filename=\"ì êµ­ ëìì ë¹ì¬ì íµí© ë°ì´í°.csv\"",
+  "content_disposition": "attachment; filename=\"전국 도시정비사업 통합 데이터.csv\"",
   "license": "이용허락범위 제한 없음",
   "source_update_frequency": "연간",
   "collection_method": "official_csv_download",
@@ -63,5 +63,5 @@
     "충청남도": 24,
     "충청북도": 14
   },
-  "collected_at_kst": "2026-11-30T11:52:30+09:00"
+  "collected_at_kst": "2026-11-30T11:54:19+09:00"
 }
