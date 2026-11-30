@@ -8,6 +8,7 @@ import math
 import shutil
 from collections import Counter
 from pathlib import Path
+from build_history import build_history
 
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ['시도', '시군구', '구역명칭', '현 사업추진단계', '사업유형', '사업시행자', '공급 예정 세대수']
@@ -82,14 +83,20 @@ def build():
     output = ROOT/'docs'
     (output/'assets').mkdir(parents=True, exist_ok=True)
     (output/'figures').mkdir(parents=True, exist_ok=True)
-    payload = {'rows':rows, 'metadata':metadata, 'statistics':stats}
+    history=build_history(output)
+    assets=sorted((p for p in (ROOT/'dashboard').iterdir() if p.suffix in ['.js','.mjs','.css']),key=lambda p:p.name)
+    asset_hash=hashlib.sha256(b''.join(p.name.encode('utf-8')+b'\0'+p.read_bytes()+b'\0' for p in assets)).hexdigest()[:12]
+    asset_prefix=f'assets/{asset_hash}'
+    (output/asset_prefix).mkdir(parents=True,exist_ok=True)
+    payload = {'rows':rows, 'metadata':metadata, 'statistics':stats, 'history':history, 'asset_prefix':asset_prefix}
     serialized = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
     template = (ROOT/'dashboard/index.template.html').read_text(encoding='utf-8')
+    template=template.replace('href="assets/styles.css"',f'href="{asset_prefix}/styles.css"').replace('src="assets/app.js"',f'src="{asset_prefix}/app.js"')
     if template.count('{{DATASET_JSON}}') != 1:
         raise ValueError('Dashboard template must contain exactly one data placeholder')
     (output/'index.html').write_text(template.replace('{{DATASET_JSON}}',serialized), encoding='utf-8')
-    for asset in ['app.js','core.mjs','styles.css']:
-        shutil.copyfile(ROOT/'dashboard'/asset, output/'assets'/asset)
+    for asset in assets:
+        shutil.copyfile(asset, output/asset_prefix/asset.name)
     shutil.copyfile(csv_path, output/'citymaintenance.csv')
     shutil.copyfile(ROOT/'data/metadata.json', output/'metadata.json')
     write_json(output/'statistics.json',stats)

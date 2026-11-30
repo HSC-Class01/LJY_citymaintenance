@@ -14,7 +14,7 @@
   <header class="masthead">
     <div class="shell masthead-inner">
       <a class="brand" href="./" aria-label="도시정비사업 대시보드 홈"><span class="brand-mark" aria-hidden="true">▥</span><span>HSC <b>DATA LAB</b></span></a>
-      <nav aria-label="주요 메뉴"><a href="#overview">개요</a><a href="#charts">시각화</a><a href="#statistics">통계</a><a href="#projects">사업 목록</a><a class="repo-link" href="https://github.com/HSC-Class01/LJY_citymaintenance" target="_blank" rel="noopener">GitHub 저장소</a></nav>
+      <nav aria-label="주요 메뉴"><a href="#overview">개요</a><a href="#types">유형 상세</a><a href="#panel">장기 패널</a><a href="#statistics">통계</a><a href="#projects">사업 목록</a><a class="repo-link" href="https://github.com/HSC-Class01/LJY_citymaintenance" target="_blank" rel="noopener">GitHub 저장소</a></nav>
     </div>
   </header>
   <main class="shell" id="overview">
@@ -22,16 +22,22 @@
       <div><p class="eyebrow">PUBLIC DATA · URBAN RENEWAL</p><h1>전국 도시정비사업,<br class="mobile-break"> 데이터로 살펴보기</h1><p class="lede">재개발·재건축·주거환경개선사업의 지역별 분포와<br class="desktop-break"> 공급 예정 세대수를 한눈에 비교합니다.</p></div>
       <div class="source-stamp"><span class="source-badge">국토교통부 공개 데이터</span><p>자료명 날짜 <strong id="source-date">—</strong></p><p>수집일 <span id="collected-date">—</span> · 연간 갱신</p><a href="https://www.data.go.kr/data/15160169/fileData.do" target="_blank" rel="noopener">공공데이터포털 원문 보기</a></div>
     </section>
-    <section class="filters panel" aria-label="데이터 필터">
+    <div class="main-tabs" role="tablist" aria-label="분석 화면 선택">
+      <button id="tab-overview" role="tab" aria-controls="view-overview" aria-selected="true" tabindex="0" data-main-tab="overview">전체 현황</button>
+      <button id="tab-types" role="tab" aria-controls="view-types" aria-selected="false" tabindex="-1" data-main-tab="types">사업유형 상세</button>
+      <button id="tab-panel" role="tab" aria-controls="view-panel" aria-selected="false" tabindex="-1" data-main-tab="panel">장기 패널</button>
+    </div>
+    <section id="snapshot-filters" class="filters panel" aria-label="데이터 필터">
       <div class="filter-heading"><h2>관심 있는 사업 찾아보기</h2><button type="button" id="reset" class="text-button">조건 초기화</button></div>
       <div class="filter-grid">
         <label>시도<select id="region"><option value="">전국</option></select></label>
-        <label>사업유형<select id="type"><option value="">전체 사업유형</option></select></label>
+        <label id="type-filter">사업유형<select id="type"><option value="">전체 사업유형</option></select></label>
         <label>현재 추진단계<select id="stage"><option value="">전체 단계</option></select></label>
         <label>구역·지역·시행자 검색<input id="query" type="search" placeholder="예: 강남구, 주공, 조합" autocomplete="off"></label>
       </div>
       <div class="filter-foot"><label class="checkbox"><input type="checkbox" id="unique"> 완전히 같은 중복 행 제외</label><p id="filter-summary" role="status" aria-live="polite">데이터를 불러오는 중입니다.</p></div>
     </section>
+    <div id="view-overview" role="tabpanel" aria-labelledby="tab-overview">
     <section id="kpis" class="kpi-grid" aria-label="핵심 통계"></section>
     <section class="insight" aria-label="데이터 요약"><span class="insight-label">데이터 읽기</span><p id="insight-text"></p></section>
     <section id="charts" class="section-block">
@@ -52,6 +58,48 @@
     <section id="projects" class="section-block">
       <div class="section-heading"><div><p class="eyebrow">PROJECT DIRECTORY</p><h2>사업별 원본 내용 확인하기</h2></div><button id="download-csv" class="button" type="button">선택한 데이터 CSV</button></div>
       <article class="panel directory-panel"><div class="directory-toolbar"><p id="table-count"></p><label>정렬<select id="sort"><option value="original">원본 순서</option><option value="households-desc">기재 세대수 많은 순</option><option value="name">구역명 가나다순</option></select></label></div><div class="table-scroll"><table class="data-table project-table"><thead><tr><th scope="col">시도</th><th scope="col">시군구</th><th scope="col">구역명칭</th><th scope="col">현재 추진단계</th><th scope="col">사업유형</th><th scope="col">사업시행자</th><th scope="col" class="numeric">공급 예정 세대수</th></tr></thead><tbody id="project-body"></tbody></table></div><div class="pagination"><button id="previous" class="button secondary" type="button">이전</button><span id="page-label" aria-live="polite"></span><button id="next" class="button secondary" type="button">다음</button></div></article>
+    </section>
+    </div>
+    <section id="view-types" role="tabpanel" aria-labelledby="tab-types" hidden>
+      <div class="section-heading"><div><p class="eyebrow">FIVE PROJECT TYPES</p><h2>사업유형별 규모·지역·단계 비교</h2></div><button id="download-type-comparison" class="button secondary" type="button">비교 통계 CSV</button></div>
+      <p class="view-description">지역·현재 단계·검색·중복 조건을 공통 적용합니다. 아래 비교표는 5개 유형 전체를, 상세 화면은 선택한 유형을 분석합니다.</p>
+      <article class="panel statistics-panel"><div class="card-heading"><div><h3>5개 유형 비교</h3><p>평균·중앙값·사분위수는 양수로 기재된 예정 세대수 기준입니다.</p></div></div><div class="table-scroll"><table id="type-comparison-table" class="data-table"></table></div></article>
+      <article class="panel chart-panel type-box-panel"><div class="card-heading"><div><h3>유형별 사업 규모 분포</h3><p>상자: 1–3사분위수 · 중앙선: 중앙값 · 수염: 최솟값–최댓값 · 단위: 세대</p></div><button class="export-svg" data-target="type-box-chart" data-name="사업유형별_규모분포" type="button">SVG 저장</button></div><div id="type-box-chart"></div></article>
+      <div id="type-subtabs" class="sub-tabs" role="tablist" aria-label="사업유형 상세 선택"></div>
+      <div id="type-detail-content" role="tabpanel">
+        <div class="detail-title"><h2 id="detail-type-title"></h2><p id="detail-type-scope"></p></div>
+        <div id="detail-kpis" class="kpi-grid"></div>
+        <article class="panel insight-list-panel"><h3>데이터에서 읽을 수 있는 특징</h3><ul id="detail-insights"></ul></article>
+        <div class="chart-grid">
+          <article class="panel chart-panel"><div class="card-heading"><div><h3>시도별 분포</h3><p>선택한 유형의 지역별 행 수</p></div><button class="export-svg" data-target="detail-region-chart" data-name="선택유형_지역분포" type="button">SVG 저장</button></div><div id="detail-region-chart"></div></article>
+          <article class="panel chart-panel"><div class="card-heading"><div><h3>현재 추진단계 구성</h3><p>시점별 이행률이 아닌 현재 분포입니다.</p></div><button class="export-svg" data-target="detail-stage-chart" data-name="선택유형_단계분포" type="button">SVG 저장</button></div><div id="detail-stage-chart"></div></article>
+          <article class="panel chart-panel"><div class="card-heading"><div><h3>사업시행자 구성</h3><p>미기재는 별도 범주로 집계합니다.</p></div><button class="export-svg" data-target="detail-operator-chart" data-name="선택유형_시행자구성" type="button">SVG 저장</button></div><div id="detail-operator-chart"></div></article>
+          <article class="panel chart-panel"><div class="card-heading"><div><h3>공급 예정 세대수 분포</h3><p>양수값이 있는 행만 집계합니다.</p></div><button class="export-svg" data-target="detail-household-chart" data-name="선택유형_세대수분포" type="button">SVG 저장</button></div><div id="detail-household-chart"></div></article>
+        </div>
+        <article class="panel statistics-panel detail-table-panel"><div class="card-heading"><div><h3>선택한 유형의 지역별 기초 통계</h3><p>단위: 사업 행·세대</p></div></div><div class="table-scroll"><table id="detail-region-table" class="data-table"></table></div></article>
+        <article class="panel statistics-panel detail-table-panel"><div class="card-heading"><div><h3>공급 예정 세대수 상위 사업 10건</h3><p>원본 범위의 예정 물량이며 확정 공급량·사업성을 뜻하지 않습니다.</p></div></div><div class="table-scroll"><table id="detail-project-table" class="data-table"></table></div></article>
+      </div>
+    </section>
+    <section id="view-panel" role="tabpanel" aria-labelledby="tab-panel" hidden>
+      <div class="section-heading"><div><p class="eyebrow">LONGITUDINAL DATA</p><h2>장기 패널데이터 살펴보기</h2></div><a href="history_panel.csv" class="button secondary" download>전체 패널 CSV</a></div>
+      <div id="history-source-note" class="source-notice"></div>
+      <div id="panel-subtabs" class="sub-tabs" role="tablist" aria-label="장기 패널 구분">
+        <button role="tab" data-panel-scope="overall" id="panel-tab-overall" aria-controls="panel-content" aria-selected="true" tabindex="0">전체 장기</button>
+        <button role="tab" data-panel-scope="region" id="panel-tab-region" aria-controls="panel-content" aria-selected="false" tabindex="-1">지역별 장기</button>
+        <button role="tab" data-panel-scope="type" id="panel-tab-type" aria-controls="panel-content" aria-selected="false" tabindex="-1">사업유형별 장기</button>
+        <button role="tab" data-panel-scope="region-type" id="panel-tab-region-type" aria-controls="panel-content" aria-selected="false" tabindex="-1">지역 × 사업유형별 장기</button>
+      </div>
+      <div id="panel-content" role="tabpanel" aria-labelledby="panel-tab-overall">
+        <div class="panel history-filters"><div class="filter-grid">
+          <label>지역<select id="panel-region"></select></label><label>통계상 사업유형<select id="panel-type"></select></label>
+          <label>통계 지표<select id="panel-metric"></select></label><label>표 형식<select id="panel-format"><option value="long">긴 형식 (연도별 행)</option><option value="wide">넓은 형식 (연도별 열)</option></select></label>
+          <label>시작 연도<select id="panel-start"></select></label><label>종료 연도<select id="panel-end"></select></label>
+        </div><p id="panel-filter-summary" aria-live="polite"></p></div>
+        <div id="panel-kpis" class="kpi-grid"></div>
+        <article class="panel chart-panel panel-chart-panel"><div class="card-heading"><div><h3 id="panel-chart-title">연도별 추이</h3><p id="panel-chart-note"></p></div><button class="export-svg" data-target="panel-line-chart" data-name="장기패널_추이" type="button">SVG 저장</button></div><div id="panel-line-chart"></div><div id="panel-line-legend" class="line-legend"></div></article>
+        <article class="panel statistics-panel detail-table-panel"><div class="card-heading"><div><h3>장기 패널 자료</h3><p id="panel-table-note"></p></div><button id="download-panel-selection" class="button secondary" type="button">선택한 패널 CSV</button></div><div class="table-scroll"><table id="panel-data-table" class="data-table"></table></div><div class="pagination"><button id="panel-previous" class="button secondary" type="button">이전</button><span id="panel-page-label"></span><button id="panel-next" class="button secondary" type="button">다음</button></div></article>
+        <article class="panel statistics-panel detail-table-panel"><h3>관측 범위와 비교 기준</h3><div class="table-scroll"><table id="history-coverage-table" class="data-table"></table></div><p class="method-note">과거 5개 세부유형으로의 분해, 관측되지 않은 연도, 조사되지 않은 지역의 값은 추정하거나 0으로 채우지 않습니다. 표에 확인된 범위만 사용합니다.</p><div id="history-source-links" class="source-links"></div></article>
+      </div>
     </section>
     <section class="methodology panel"><h2>데이터를 해석할 때</h2><div class="method-grid"><p><strong>공식 CSV 전체를 수집했습니다.</strong><br>국토교통부 「전국 도시정비사업 통합 데이터」의 7개 항목을 사용합니다. 자료명 날짜와 실제 수집일을 구분해 표시합니다.</p><p><strong>원본의 의미를 보존합니다.</strong><br>0이 적힌 행을 공급 계획이 없는 사업으로 단정하지 않습니다. 미기재 시행자와 중복 행은 별도로 표시하며, 중복 제외 여부를 직접 선택할 수 있습니다.</p><p><strong>현재 상태를 담은 단면 자료입니다.</strong><br>상세 주소·좌표·인가일 이력이 없어 위치나 사업 소요 기간을 추정하지 않습니다. 통계는 공개된 원본 범위에 한합니다.</p></div><div class="source-links"><a href="citymaintenance.csv" download>전체 분석용 CSV</a><a href="metadata.json" download>출처·수집 메타데이터</a><a href="https://github.com/HSC-Class01/LJY_citymaintenance/tree/main/data/raw" target="_blank" rel="noopener">다운로드 원본</a><a href="figures/regions.svg" target="_blank" rel="noopener">전국 시도별 그래프</a></div></section>
   </main>

@@ -7,9 +7,11 @@ import json
 import re
 import sys
 import time
+import tempfile
 from pathlib import Path
 from urllib.parse import urljoin
 from urllib.request import Request, urlopen
+from build_history import build_history
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -40,7 +42,10 @@ def verify(base):
     if 'href="https://github.com/jinawinwin"' not in page:
         raise ValueError('Published project author link is missing')
     checks = [f'HTML: HTTP 200; {len(payload["rows"]):,} records; author link present']
-    for relative, mime_word in [('assets/app.js','javascript'),('assets/core.mjs','javascript'),('assets/styles.css','text/css')]:
+    assets=sorted(p for p in (ROOT/'dashboard').iterdir() if p.suffix in ['.js','.mjs','.css'])
+    for asset in assets:
+        relative=payload.get('asset_prefix','assets')+'/'+asset.name
+        mime_word='text/css' if asset.suffix=='.css' else 'javascript'
         body, content_type = fetch(base,relative)
         valid_type = mime_word in content_type or (mime_word == 'javascript' and 'ecmascript' in content_type)
         if not valid_type:
@@ -58,6 +63,24 @@ def verify(base):
     if len(records) != metadata['row_count'] or hashlib.sha256(body).hexdigest() != stats['csv_sha256']:
         raise ValueError('Published CSV count or checksum does not match dashboard statistics')
     checks += [f'statistics.json: HTTP 200; {stats["count"]:,} records', f'citymaintenance.csv: HTTP 200; {len(records):,} records; SHA-256 matches']
+    if not all(f'id="view-{name}"' in page for name in ['overview','types','panel']):
+        raise ValueError('Published analysis tab panels are missing')
+    if not payload.get('history'):
+        raise ValueError('Published historical coverage metadata is missing')
+    with tempfile.TemporaryDirectory() as temporary:
+        directory=Path(temporary)
+        expected_history=build_history(directory)
+        if payload['history']!=expected_history:
+            raise ValueError('Published historical coverage differs from the source tables')
+        for filename in ['history_panel.json','history_panel.csv','history_coverage.json']:
+            body,_=fetch(base,filename)
+            if body!=(directory/filename).read_bytes():
+                raise ValueError(f'{filename}: published historical data differs from the source build')
+            checks.append(f'{filename}: HTTP 200; source matches')
+        historical=json.loads((directory/'history_panel.json').read_text(encoding='utf-8'))
+        if len(historical['rows'])!=payload['history']['record_count']:
+            raise ValueError('Historical observation count mismatch')
+        checks.append(f'Tabs and historical panel: 3 main tabs; {len(historical["rows"]):,} normalized source cells verified')
     for relative in ['figures/regions.svg','figures/types.svg','figures/stages.svg']:
         body, _ = fetch(base,relative)
         if not body.lstrip().startswith(b'<svg'):

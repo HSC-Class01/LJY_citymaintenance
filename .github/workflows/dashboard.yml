@@ -7,13 +7,16 @@ on:
     paths:
       - dashboard/**
       - scripts/build_dashboard.py
+      - scripts/build_history.py
       - scripts/verify_deployment.py
-      - tests/dashboard.test.mjs
+      - tests/**
+      - package.json
       - data/processed/citymaintenance.csv
       - data/metadata.json
+      - data/history/**
       - .github/workflows/dashboard.yml
   workflow_run:
-    workflows: [Collect city maintenance data]
+    workflows: [Collect city maintenance data, Collect annual city renewal history]
     types: [completed]
     branches: [main]
 
@@ -31,6 +34,10 @@ jobs:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,8 +46,16 @@ jobs:
         run: python scripts/build_dashboard.py
       - name: Verify statistics and filters
         run: |
-          node --check dashboard/app.js
-          node --test tests/dashboard.test.mjs
+          for asset in dashboard/*.js dashboard/*.mjs; do node --check "$asset"; done
+          node --test tests/*.test.mjs
+      - name: Save generated dashboard and panel files
+        run: |
+          git add docs/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'build: refresh dashboard, type analysis and longitudinal panels'
+          git push origin HEAD:main
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:

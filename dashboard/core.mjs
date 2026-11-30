@@ -40,6 +40,6 @@ export function summarize(rows) {
 export function csvCell(value) {
   // Keep downloaded CSV cells from being interpreted as spreadsheet formulas.
   let s = value == null ? '' : String(value);
-  if (/^[=+@\-\t\r]/.test(s)) s = "'" + s;
+  if (typeof value === 'string' && /^[=+@\-\t\r]/.test(s)) s = "'" + s;
   return /[",\n\r]/.test(s) ? '"' + s.replaceAll('"', '""') + '"' : s;
 }

@@ -1,3 +1,4 @@
+import {initAdditionalViews} from './views.mjs';
 import {fields, colors, cleanLabel, codeOrder, group, selectRows, summarize, csvCell} from './core.mjs';
 
 const payload = JSON.parse(document.getElementById('dataset').textContent);
@@ -6,7 +7,7 @@ const $ = id => document.getElementById(id);
 const fmt = (value, places = 0) => value == null ? '—' : new Intl.NumberFormat('ko-KR', {maximumFractionDigits: places, minimumFractionDigits: places}).format(value);
 const pct = (part, total) => total ? fmt(part / total * 100, 1) + '%' : '—';
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
-let selected = rows, page = 1;
+let selected = rows, page = 1, additionalViews = null;
 const pageSize = 25;
 
 function svgRoot(width, height, title, content, description = '') {
@@ -39,13 +40,13 @@ function donutChart(data) {
   $('type-chart').innerHTML = svgRoot(size, size, '사업유형별 구성', content, items.map(v => `${v.label} ${v.count}건`).join(', '));
   $('type-legend').innerHTML = items.map(v => `<div class="legend-row"><i class="legend-dot" style="background:${colors[(parseInt(v.label, 10) - 1) % colors.length]}"></i><span class="legend-name">${escape(cleanLabel(v.label))}</span><span class="legend-number">${fmt(v.count)}건</span><span class="legend-percent">${pct(v.count, data.length)}</span></div>`).join('');
 }
-function histogram(data) {
+function histogram(data, target = 'household-chart') {
   const values = data.map(r => r.households).filter(v => v > 0);
-  if (!values.length) return emptyChart('household-chart');
+  if (!values.length) return emptyChart(target);
   const bins = [0, 0, 0, 0, 0];
   values.forEach(v => { bins[v < 500 ? 0 : v < 1000 ? 1 : v < 2000 ? 2 : v < 5000 ? 3 : 4]++; });
   const labels = [['1–499'], ['500–999'], ['1,000–', '1,999'], ['2,000–', '4,999'], ['5,000', '이상']];
-  const width = Math.max(280, $('household-chart').clientWidth), height = 280;
+  const width = Math.max(280, $(target).clientWidth), height = 280;
   const left = 38, right = 10, top = 32, bottom = 63, plotH = height - top - bottom, plotW = width - left - right;
   const maximum = Math.max(...bins, 1), step = plotW / 5, barW = Math.min(62, step * .6);
   let content = '<text x="0" y="14" font-size="12" fill="#718592">사업 수 (건)</text>';
@@ -58,7 +59,7 @@ function histogram(data) {
     content += `<rect x="${x - barW / 2}" y="${top + plotH - barH}" width="${barW}" height="${barH}" rx="4" fill="${i === bins.indexOf(maximum) ? '#087f8c' : '#8dbec4'}"><title>${labels[i].join(' ')}세대: ${count}건</title></rect><text x="${x}" y="${top + plotH - barH - 9}" text-anchor="middle" font-size="14" fill="#23495d">${fmt(count)}</text>`;
     labels[i].forEach((label, j) => {content += `<text x="${x}" y="${height - bottom + 24 + j * 18}" text-anchor="middle" fill="#607483" font-size="14">${escape(label)}</text>`;});
   });
-  $('household-chart').innerHTML = svgRoot(width, height, '양수로 기재된 공급 예정 세대수 분포', content, bins.map((n, i) => `${labels[i].join(' ')}세대 ${n}건`).join(', '));
+  $(target).innerHTML = svgRoot(width, height, '양수로 기재된 공급 예정 세대수 분포', content, bins.map((n, i) => `${labels[i].join(' ')}세대 ${n}건`).join(', '));
 }
 function heatmap(data) {
   const regions = group(data, '시도'), types = group(data, '사업유형').sort((a, b) => codeOrder(a.label, b.label));
@@ -115,7 +116,7 @@ function renderTable() {
 function render() {
   selected = selectRows(rows, {region:$('region').value, type:$('type').value, stage:$('stage').value, query:$('query').value, unique:$('unique').checked});
   page = 1;
-  renderStats(selected); renderCharts(selected); renderTable();
+  renderStats(selected); renderCharts(selected); renderTable(); additionalViews?.update();
 }
 function download(filename, content, type) {
   const url = URL.createObjectURL(new Blob([content], {type}));
@@ -146,5 +147,12 @@ const date = String(meta.release.file_label_date || '');
 $('source-date').textContent = /^\d{8}$/.test(date) ? `${date.slice(0,4)}.${date.slice(4,6)}.${date.slice(6,8)}` : '미표시';
 $('collected-date').textContent = meta.collected_at_kst.slice(0,10).replaceAll('-', '.');
 let resizeTimer;
-window.addEventListener('resize', () => {clearTimeout(resizeTimer); resizeTimer = setTimeout(() => renderCharts(selected), 150);});
+window.addEventListener('resize', () => {clearTimeout(resizeTimer); resizeTimer = setTimeout(() => {renderCharts(selected); additionalViews?.resize();}, 150);});
 render();
+
+additionalViews = initAdditionalViews({payload,
+  helpers:{fmt,pct,escape,barChart,histogram,svgRoot,download,csvCell},
+  getContextRows:()=>selectRows(rows,{region:$('region').value,stage:$('stage').value,query:$('query').value,unique:$('unique').checked}),
+  onOverview:()=>renderCharts(selected),
+  onTypeMode:()=>{if($('type').value){$('type').value='';render();}}
+});
