@@ -17,7 +17,11 @@
 
 ## 수집 결과와 파일
 
-수집 성공 시 아래 파일이 생성됩니다. [Actions 실행 내역](https://github.com/HSC-Class01/LJY_citymaintenance/actions/workflows/collect.yml)에서 결과를 확인할 수 있습니다.
+**2026년 11월 30일(KST), 전국 17개 시도 1,566건 수집·검증 완료.**
+포털에 표시된 전체 행 수와 일치하며, [첫 수집 실행](https://github.com/HSC-Class01/LJY_citymaintenance/actions/runs/46343521598)이 성공했습니다.
+원본의 완전히 같은 중복 행 1건과 사업시행자 미기재 6건을 보존했습니다.
+
+아래 파일에서 데이터를 확인할 수 있습니다. [Actions 실행 내역](https://github.com/HSC-Class01/LJY_citymaintenance/actions/workflows/collect.yml)에서 이후 수집 결과도 확인할 수 있습니다.
 
 | 파일 | 내용 |
 | --- | --- |

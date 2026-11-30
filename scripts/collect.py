@@ -5,6 +5,7 @@ import csv
 import hashlib
 import io
 import json
+import os
 import re
 import sys
 import time
@@ -114,6 +115,15 @@ def decode_csv(raw):
     raise ValueError("CSV is not UTF-8, CP949, or EUC-KR")
 
 
+def decode_header(value):
+    """HTTP libraries expose non-ASCII response header bytes as Latin-1."""
+    value = unquote(value)
+    try:
+        return value.encode("latin-1").decode("utf-8")
+    except (UnicodeEncodeError, UnicodeDecodeError):
+        return value
+
+
 def parse_csv(raw, expected_rows):
     text, encoding = decode_csv(raw)
     if text.lstrip().startswith(("<", "{")):
@@ -207,7 +217,7 @@ def main():
         "dataset_id": CONFIG["dataset_id"], "provider": CONFIG["provider"],
         "title": CONFIG["title"], "source_page": CONFIG["page_url"],
         "release": release, "download_url": download_url,
-        "resolved_download_url": final_url, "content_disposition": unquote(disposition),
+        "resolved_download_url": final_url, "content_disposition": decode_header(disposition),
         "license": CONFIG["license"], "source_update_frequency": CONFIG["update_frequency"],
         "collection_method": "official_csv_download", "raw_path": raw_path,
         "raw_sha256": digest, "raw_bytes": len(raw), "raw_encoding": encoding,
@@ -245,7 +255,7 @@ def main():
     save("data/REPORT.md", "\n".join(report).encode("utf-8"))
     print(f"Collected and validated {len(rows):,} records; raw SHA-256: {digest}")
     print(f"Raw: {raw_path}; processed CSV/JSON: data/processed/")
-    if summary_path := __import__("os").environ.get("GITHUB_STEP_SUMMARY"):
+    if summary_path := os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(summary_path, "a", encoding="utf-8") as summary:
             summary.write("\n".join(report))
 
