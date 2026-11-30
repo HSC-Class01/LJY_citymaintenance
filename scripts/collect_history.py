@@ -48,21 +48,32 @@ def main():
         }
         table={'table_id':table_id,'type':type_name,'scope':scope,'title':title,'source_url':page_url,'available_years':years,'responses':{}}
         for kind,url in urls.items():
-            raw=fetch(opener,url)
-            obj=json.loads(raw.decode('utf-8-sig'))
-            if obj.get('result') is False:
-                for start,end in [(str(years[-1]),str(years[-1])),(str(years[-1]-3),str(years[-1])),(str(years[-1])+'01',str(years[-1])+'12')]:
-                    candidate=BASE+'/portal/stat/data.do?'+urlencode({'formId':table_id,'styleNum':1,'apprYn':'Y','startDate':start,'endDate':end})
-                    answer=fetch(opener,candidate).decode('utf-8-sig')
-                    print('CANDIDATE',candidate,answer[:11000],flush=True)
-                util=fetch(opener,BASE+'/portal/resources/ibsheet/js/util/common_util.js').decode('utf-8-sig')
-                pos=util.find('goAjaxGet')
-                print('AJAX_HELPER',util[max(0,pos-100):pos+6500],flush=True)
-                raise ValueError(f'Table {table_id}/{kind}: {obj.get("msg")}')
+            chunks=[]
+            if kind=='data':
+                observations=[]
+                # The official endpoint rejects overly long query periods.
+                for offset in range(0,len(years),4):
+                    chunk_years=years[offset:offset+4]
+                    chunk_url=BASE+'/portal/stat/data.do?'+urlencode({'formId':table_id,'styleNum':1,'apprYn':'Y','startDate':chunk_years[0],'endDate':chunk_years[-1]})
+                    chunk_raw=fetch(opener,chunk_url)
+                    answer=json.loads(chunk_raw.decode('utf-8-sig'))
+                    if answer.get('result') is False:raise ValueError(f'Table {table_id}: {answer.get("msg")}')
+                    if not isinstance(answer.get('data'),list):raise ValueError(f'Table {table_id}: missing data array')
+                    chunk_path=f'data/history/raw/chunks/table_{table_id}_{chunk_years[0]}_{chunk_years[-1]}.json'
+                    staged[chunk_path]=chunk_raw
+                    chunks.append({'url':chunk_url,'path':chunk_path,'sha256':hashlib.sha256(chunk_raw).hexdigest()})
+                    observations.extend(answer['data'])
+                obj={'result':True,'data':observations}
+                raw=(json.dumps(obj,ensure_ascii=False,separators=(',',':'))+'\n').encode('utf-8')
+                url=BASE+'/portal/stat/data.do'
+            else:
+                raw=fetch(opener,url)
+                obj=json.loads(raw.decode('utf-8-sig'))
+                if obj.get('result') is False:raise ValueError(f'Table {table_id}/{kind}: {obj.get("msg")}')
             if not obj:raise ValueError(f'Empty official table response: {table_id}/{kind}')
             relative=f'data/history/raw/table_{table_id}_{kind}.json'
             staged[relative]=raw
-            table['responses'][kind]={'url':url,'path':relative,'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)}
+            table['responses'][kind]={'url':url,'path':relative,'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw),'chunks':chunks}
             print('TABLE',table_id,kind,'YEARS',years[0],years[-1],'BYTES',len(raw),'KEYS',list(obj))
             for key,value in obj.items():
                 if isinstance(value,list):print('SAMPLE',table_id,kind,key,json.dumps(value[:2],ensure_ascii=False)[:7000])
